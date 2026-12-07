@@ -18,6 +18,9 @@ ThisBuild / githubWorkflowScalaVersions := Seq("2.13", "2.12", "3")
 ThisBuild / scalaVersion := Scala213
 ThisBuild / tlJdkRelease := Option(8)
 ThisBuild / githubWorkflowJavaVersions := Seq(JavaSpec.temurin("17"))
+ThisBuild / mergifyStewardConfig ~= { _.map {
+  _.withAuthor("dwolla-oss-scala-steward[bot]")
+}}
 
 // Maven Central rate-limits downloads by network egress, and GitHub-hosted runners share theirs, so CI
 // keeps its Central traffic down (https://central.sonatype.org/faq/429-error/).
